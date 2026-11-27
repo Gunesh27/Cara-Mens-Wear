@@ -1,0 +1,792 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+html{
+  scroll-behavior:smooth;
+}
+:root {
+  --bgColor: white;
+  --text: #088178;
+  --htext: #222;
+  --cardbg: white;
+  --cardborderbg: white;
+  --cardPara: #77716b;
+  --btnbg: #6b1e3d;
+  --btntext: white;
+  --btnhoverbg: #4d142b;
+}
+body {
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header */
+
+header {
+  position: sticky;
+  top: 0;
+  box-shadow: 10px 0 20px rgba(173, 169, 169, 0.2);
+  font-size: 1.2rem;
+  height: 10vh;
+  width: 100%;
+  padding: 1rem;
+  background-color: rgba(227, 230, 243, 0.8);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 999;
+  backdrop-filter: blur(1px);
+}
+.logo {
+  width: 100%;
+}
+.nav {
+  width: 100%;
+  align-self: center;
+  display: inline-flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 1rem;
+}
+.nav a {
+  font-family: "League Spartan", sans-serif;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+/* Nav Transition*/
+
+.nav a {
+  position: relative;
+}
+.nav a > span:not(.material-symbols-outlined) {
+  border-bottom: 2.5px solid var(--text);
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: 0.3s ease-in-out;
+}
+.nav a:hover span {
+  transform: scaleX(1);
+}
+
+#gBtn {
+  font-family: "Material Symbols Outlined" !important;
+  font-size: 1.5rem; /* optional: make it clearly visible */
+  color: var(--text);
+  transition: 0.4s ease-in;
+}
+#gBtn:hover {
+  /* border-bottom: none; */
+  /* background-color: var(--htext); */
+  transform: scale(1.2);
+  /* color: wheat; */
+  transition: 0.5s ease-in-out;
+}
+
+.menu-btn,
+.menu-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  display: none;
+  color: var(--htext);
+}
+
+/* Cart section */
+
+#showCart {
+  position: fixed;
+  border-radius: 15px;
+  height: 70%;
+  overflow: scroll;
+  padding: 1rem 0;
+  scrollbar-width: none;
+  width: 500px ;
+  background-color: rgb(227, 230, 243);
+  top: 10%;
+  right: 0;
+  padding: 0 20px 20px 20px;
+z-index: 999;
+  transform: translateX(110%);
+  transition: 0.5s ease-in-out;
+}
+#showCart.show {
+  transform: translateX(0);
+}
+#showCart.hide {
+  transform: translateX(200%);
+}
+#showCart .cardForCart {
+  width: 100%;
+}
+
+#showCart .cardForCart .show-card-header {
+  padding-top: 10px;
+  background-color: rgb(227, 230, 243);
+  z-index: 1000;
+  position: sticky;
+  top:0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#showCart .cardForCart .show-card-header h1{
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+#showCart .cardForCart .show-card-header p {
+  background-color: red;
+  color: white;
+  padding: 5px 10px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#showCart .cardForCart .show-card-body {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+#showCart .cardForCart .show-card-body img {
+  width: 100px;
+  height: 100px;
+}
+#showCart .cardForCart .show-card-body .cartProduct .product .cartProduct {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#showCart .cardForCart .show-card-body .cartProduct .product  {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+#showCart .cardForCart .show-card-body .cartProduct .product .productName {
+  color: var(--htext);
+  word-wrap:break-word;
+ align-self:flex-end;
+}
+#showCart .cardForCart .show-card-body .cartValue p{
+  
+  font-size: 1rem;
+  color: var(--htext);
+}
+#showCart .cardForCart .show-card-body .cartValue p span{
+  font-size: 0.9rem;
+  color: var(--htext);
+}
+
+#showCart .cardForCart .show-card-footer {
+
+  text-align: center;
+}
+#showCart .cardForCart .show-card-footer button {
+  width: 50%;
+  font-size: 1rem;
+  border-radius: 10px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  background-color: white;
+  border: 2px solid rgba(8, 129, 120, 0.5);
+  backdrop-filter: blur(10px);
+  transition: 0.5s;
+  transform-origin: left;
+  cursor: pointer;
+}
+#showCart .cardForCart .show-card-footer button:hover {
+color: white;
+  background-color: var(--text);
+  transform: scaleY(1.09);
+}
+
+/* Hero section */
+
+.heroSection {
+  height: 90vh;
+  background-image: url("./Images/hero1.png");
+  background-position: top 25% right 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: space-around;
+  align-items: start;
+  flex-direction: column;
+  padding-bottom: 2rem;
+}
+.desc {
+  padding: 20px;
+  position: relative;
+  left: 50px;
+  top: 30px;
+}
+.desc h4 {
+  font-size: 1.2rem;
+  color: var(--htext);
+}
+.desc h2 {
+  font-size: 2.4rem;
+  color: var(--htext);
+  padding-bottom: 0;
+}
+.desc h1 {
+  margin-top: 0;
+  font-size: 3rem;
+}
+.desc p {
+  font-size: 1.1rem;
+  font-family: "League Spartan", sans-serif;
+  color: var(--cardPara);
+  word-spacing: 10px;
+  margin-bottom: 2rem;
+  font-weight: light;
+}
+.desc a {
+  background: url("./Images/herobutton.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: none;
+  color: var(--text);
+  font-size: 1.1rem;
+  border: none;
+  padding: 14px 80px 14px 65px;
+  text-decoration: none;
+}
+
+/* marquee */
+.marquee {
+  overflow: hidden;
+  /* border-top: 2px solid var(--text) ; */
+}
+.marquee marquee ul {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: max-content;
+  padding: 0 0 0 40px;
+  gap: 100px;
+}
+.marquee marquee {
+  padding: 2rem 0;
+  width: 100%;
+  white-space: nowrap;
+  transition: 1s;
+}
+
+.marquee marquee ul li {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--htext);
+}
+
+/* Menu */
+
+.menu {
+  padding-bottom: 0rem;
+}
+.menu,
+.newArivals {
+  background-color: white;
+}
+.newArivals .marquee {
+  padding: 10px 0;
+  text-align: center;
+  background-color: var(--htext);
+  color: var(--bgColor);
+  font-size: 2rem;
+}
+.menu h1 {
+  text-align: center;
+  color: var(--htext);
+  padding-top: 1.5rem;
+}
+
+.menu,.newArivals h1 + p {
+  font-family: "League Spartan", sans-serif;
+
+  font-weight: 200;
+  font-size: 1.1rem;
+  color: grey;
+  padding-top: 0.5rem;
+}
+.menu h1+p {
+    padding-top: 0.5rem;
+
+  text-align: center;
+}
+
+/* New Arrivals */
+
+.newArivals h1 {
+  text-align: center;
+  color: var(--htext);
+  /* padding-top: 1.3rem; */
+  /* background-color: var(--htext); */
+}
+.newArivals > p {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--cardPara);
+  padding-top: 0.5rem;
+  padding-bottom: 1.5rem;
+  /* background-color: var(--htext); */
+}
+
+.card-section {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0 100px 50px;
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  background-color: white;
+}
+.menu .card-section{
+  padding-bottom: 0px;
+}
+.card {
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
+  padding: 15px;
+  background-color: white;
+  box-sizing: border-box;
+  box-shadow: 5px #7a636c;
+  border-radius: 25px;
+  transition: 0.1s;
+  border: 0.5px solid rgba(8, 129, 120, 0.5);
+}
+.card > :nth-child(2) {
+  font-family: "League Spartan", sans-serif;
+  color: var(--htext);
+  font-weight: 200;
+  margin-top: 10px;
+  text-align: justify;
+}
+.card > :nth-child(3) {
+  font-family: "League Spartan", sans-serif;
+  font-weight: 600;
+  margin: 10px 0 5px 0;
+  letter-spacing: 0px;
+  color: var(--htext);
+}
+.card p span {
+  font-family: "League Spartan", sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.card p span.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-size: 1rem;
+  font-weight: 500;
+  vertical-align: middle;
+  margin-bottom: 5px;
+}
+.card button {
+  font-size: 1rem;
+  border-radius: 10px;
+  padding: 10px 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  background-color: white;
+  border: 2px solid rgba(8, 129, 120, 0.5);
+  backdrop-filter: blur(10px);
+  transition: 0.5s;
+  transform-origin: left;
+  cursor: pointer;
+}
+.card button:hover {
+  color: white;
+  background-color: var(--text);
+  transform: scaleY(1.09);
+}
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  transition: 0.5s;
+  overflow-clip-margin: content-box;
+  overflow: clip;
+}
+.card:hover {
+  box-shadow: 20px 10px 15px rgba(0, 0, 0, 0.2);
+}
+.card img:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.card .cartValue {
+  background-color: white;
+  padding: 10px 40px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  display: none;
+  border: 1px solid var(--text);
+}
+.card .cartValue .add,
+.remove {
+    font-family: "League Spartan", sans-serif;
+
+  font-size: 1.2rem;
+  color: white;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin: 0;
+  background-color: #088178;
+}
+.card .cartValue.remove {
+  align-self: flex-start;
+}
+.card .cartValue .quantity {
+  font-family: "Times New Roman", Times, serif;
+
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+/* About */
+
+.about {
+  box-shadow: inset -5px -5px 2px 5px rgba(170, 30, 61, 0.1);
+  background-color: var(--bgColor);
+}
+.about h1 {
+  color: #f8f5f0;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  text-align: center;
+  background:radial-gradient(var(--text),white);
+}
+.about .addressInfo {
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--text);
+}
+.about .addressInfo .address {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Playfair Display", serif;
+}
+.about .about-body {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bgColor);
+}
+.about .addressInfo .address address {
+  font-family: "Playfair Display", serif;
+  color: grey;
+}
+.about .addressInfo p {
+  font-family: "Playfair Display", serif;
+  align-self: flex-start;
+  padding-bottom: 2rem;
+  color: var(--htext);
+}
+.about .addressInfo p span {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;  
+  font-weight: bolder;
+  color: var(--text);
+}
+.about .addressInfo h3 {
+  color: var(--htext);
+}
+.about .map {
+  width: 80%;
+  padding: 1rem;
+}
+.about .map iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 15px;
+}
+
+/* Contact */
+
+.contact > h1 {
+  color: #f8f5f0;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  text-align: center;
+   background:radial-gradient(var(--text),white);
+}
+.contact {
+  background: radial-gradient(
+    circle,
+    rgba(195, 64, 64, 0.816),
+    rgba(223, 39, 39, 0.816),
+    var(--btnhoverbg)
+  );
+}
+.contact .contactus-body {
+  display: flex;
+  justify-content: space-around;
+  flex-flow: row wrap;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 20px;
+}
+
+.contact .enquiryForm form {
+  text-align: center;
+  width: 400px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  padding: 10px;
+  color: #f8f5f0;
+  margin-top: 20px;
+}
+.contact .enquiryForm form h2 {
+  color: #f8f5f0;
+  text-align: center;
+}
+.contact .enquiryForm form label {
+  font-family: "Playfair Display", serif;
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+  margin-top: 0.5rem;
+  text-align: start;
+}
+.contact .enquiryForm form input {
+  font-family: "Playfair Display", serif;
+  width: 100%;
+  border-radius: 5px;
+  border: 2px solid var(--htext);
+  font-size: 1.2rem;
+  padding: 5px 10px;
+  color: #4d142b;
+}
+.contact .enquiryForm form .input-group textarea {
+  width: 100%;
+  min-height: 100px;
+  border-radius: 5px;
+  border: 2px solid var(--htext);
+  font-size: 1.2rem;
+  padding: 5px 10px;
+  color: #4d142b;
+  scrollbar-width: none;
+  outline: none;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.contact .enquiryForm form button {
+  font-size: 1.5rem;
+  padding: 5px 20px;
+  margin-top: 10px;
+  text-align: center;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #f8f5f0;
+  border: 1px solid var(--btnhoverbg);
+}
+
+.contact .getHelp .getHelpLinks a {
+  text-decoration: none;
+  background-color: green;
+  color: #f8f5f0;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  padding: 5px 20px;
+  margin-top: 20px;
+  text-align: center;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+.contact .contactus-body .getHelp h1 {
+  color: #f8f5f0;
+}
+.contact .getHelp .getHelpLinks {
+  display: flex;
+  column-gap: 20px;
+}
+.contact .getHelp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-flow: column;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--htext);
+  color: #f8f5f0;
+  padding: 0.5rem;
+}
+
+@media (max-width: 980px) {
+  header .logo {
+    flex: 1;
+  }
+  header .nav {
+    flex: 2;
+  }
+}
+@media (max-width: 900px) {
+  .heroSection {
+    background-position: top 20% right 30%;
+    background-size: cover;
+  }
+}
+@media (max-width: 792px) {
+  header {
+    flex-direction: column;
+    
+  }
+  header .nav {
+    padding: 10px 0;
+    background-color: rgba(227, 230, 243, 0.8);
+    width: 100%;
+    display: none;
+    flex-direction: column;
+  }
+  header .menu-btn {
+    display: inline-flex;
+  }
+  header .menu-close {
+    display: none;
+  }
+  .heroSection {
+    background-position: top 20% right 25%;
+    background-size: cover;
+  }
+  .desc {
+    
+    left: 20px;
+    top: 40px;
+  }
+  .desc h4 {
+    font-size: 1.5rem;
+    color: var(--htext);
+  }
+  .desc h2 {
+    font-size: 1.8rem;
+    color: var(--htext);
+    padding-bottom: 0;
+  }
+  .desc h1 {
+    margin-top: 0;
+    font-size: 2rem;
+  }
+  .desc p {
+    font-size: 1rem;
+    font-family: "League Spartan", sans-serif;
+    color: var(--cardPara);
+    word-spacing: 10px;
+    margin-bottom: 1rem;
+    font-weight: light;
+  }
+  .desc a {
+   
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+  #showCart {
+  width: 70%;
+  height: 70vh;
+  scrollbar-width: none;
+  transform: translateX(110%);
+
+}
+  .card-section {
+  padding: 0 50px 50px;
+}
+}
+@media (min-width: 1200px) {
+  .card-section {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media all and (max-width: 600px) {
+  .heroSection {
+    background-position: top 20% right 35%;
+    background-size: cover;
+  }
+  
+
+  #showCart {
+  width: 100%;
+  height: 70vh;
+  scrollbar-width: none;
+  transform: translateX(110%);
+
+}
+
+  .desc {
+    padding: 10px;
+    position: relative;
+    left: 20px;
+    top: 40px;
+    text-align: left;
+    align-items: baseline;
+  }
+  .desc h4 {
+    font-size: 0.7rem;
+    color: var(--htext);
+  }
+  .desc h2 {
+    font-size: 1.2rem;
+    color: var(--htext);
+    padding-bottom: 0;
+  }
+  .desc h1 {
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+  .desc p {
+    font-size: 0.7rem;
+    font-family: "League Spartan", sans-serif;
+    color: var(--cardPara);
+    word-spacing: 10px;
+    margin-bottom: 1rem;
+    font-weight: light;
+  }
+  .desc a {
+    background: url("./Images/herobutton.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "League Spartan", sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: none;
+    color: var(--text);
+    font-size: 1.1rem;
+    border: none;
+    padding: 14px 80px 14px 65px;
+  }
+}

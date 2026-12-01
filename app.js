@@ -36,7 +36,7 @@ mobile.addEventListener("change", (e) => {
 
 // increment or decrement the product's quantity
 document.querySelectorAll(".card").forEach((card) => {
-  let addToCartBtn = card.querySelector("#addToCartBtn");
+  let addToCartBtn = card.querySelector(".addToCartBtn");
   let addBtn = card.querySelector(".add");
   let removeBtn = card.querySelector(".remove");
   let cartValueSection = card.querySelector(".cartValue");
@@ -55,8 +55,8 @@ document.querySelectorAll(".card").forEach((card) => {
   });
 
   addToCartBtn.addEventListener("click", () => {
-    quantity.textContent = 1;
-    count = 1;
+    quantity.textContent = count+1;
+    
     addToCartBtn.style.display = "none";
     cartValueSection.style.display = "flex";
   });
@@ -103,19 +103,17 @@ document.querySelector("#goToCartBtn").addEventListener("click", () => {
 
   productsArr.forEach((product) => {
     cart.innerHTML += `
-      <div class="cartProduct">
-      <div class="product">
-          <img src="${product.imgPath}" alt="" />
-          <p class="productName">${product.product}</p>
-        </div>
-          <p> 
-            Quantity: ${product.quantity}
-          </p>
-        </div>
-        <div class="cartValue">
-          <p><span class="material-symbols-outlined">currency_rupee</span>${product.price * product.quantity}</p>
-        </div>
-      `;
+  <div class="cartProduct">
+    <div class="product">
+      <img src="${product.imgPath}" alt="" />
+      <p class="productName">${product.product}</p>
+    </div>
+    <p>Quantity: ${product.quantity}</p>
+    <div class="cartValue">
+      <p><span class="material-symbols-outlined">currency_rupee</span>${product.price * product.quantity}</p>
+    </div>
+  </div>
+`;
   });
 });
 

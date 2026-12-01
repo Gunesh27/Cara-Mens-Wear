@@ -353,7 +353,9 @@ color: white;
   padding-bottom: 1.5rem;
   /* background-color: var(--htext); */
 }
-
+.newArivals .card-section{
+  padding-bottom: 0;
+}
 .card-section {
   margin-top: 1.5rem;
   width: 100%;
@@ -474,11 +476,6 @@ color: white;
 
 /* About */
 
-.about {
-
-  
-  
-}
 .about h1 {
   color: var(--htext);
   border-left:5px solid #088178;
